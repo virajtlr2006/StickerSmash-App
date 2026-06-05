@@ -9,7 +9,9 @@ type Props = {
 
 export default function EmojiList({ onSelect, onCloseModal }: Props) {
   const [emoji] = useState<ImageSourcePropType[]>([
-    { uri: "https://imgs.search.brave.com/5mk9FFi3H8qB3sawJLcr6B3M7AZQTMWd5BTSXsTQVUY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9oaXBz/LmhlYXJzdGFwcHMu/Y29tL2htZy1wcm9k/L2ltYWdlcy9tZW5k/aW5nLWhlYXJ0LTY0/MzA4ODU2NjlmZGUu/anBnP2Nyb3A9MXh3/OjF4aDtjZW50ZXIs/dG9w" }
+    { uri: "https://cdn-icons-png.flaticon.com/128/10851/10851309.png"},
+    { uri: "https://cdn-icons-png.flaticon.com/128/2584/2584602.png"},
+    { uri: "https://cdn-icons-png.flaticon.com/128/14272/14272321.png"}
   ]);
 
   return (
