@@ -1,10 +1,12 @@
 import Button from "@/components/Button";
 import CircleButton from "@/components/CircleButton";
+import EmojiList from "@/components/EmojiList";
+import EmojiPicker from "@/components/EmojiPicker";
 import IconButton from "@/components/IconButton";
 import ImageViewer from "@/components/ImageViewer";
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { ImageSourcePropType, StyleSheet, View } from "react-native";
 
 
 // Default image shown before the user selects a photo.
@@ -28,7 +30,7 @@ const styles = StyleSheet.create({
     flex: 1 / 2,
     alignItems: 'center',
   },
-    optionsContainer: {
+  optionsContainer: {
     position: 'absolute',
     bottom: 80,
   },
@@ -43,6 +45,8 @@ export default function Index() {
 
   const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
   const [showAppOptions, setShowAppOptions] = useState<boolean>(false);
+  const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
+  const [pickedEmoji, setPickedEmoji] = useState<ImageSourcePropType | undefined>(undefined);
 
 
   // Opens the image picker and handles the selected image result.
@@ -71,7 +75,7 @@ export default function Index() {
   };
 
   const onAddSticker = () => {
-    // we will implement this later
+    setIsModalVisible(true)
   };
 
   const onSaveImageAsync = async () => {
@@ -89,20 +93,22 @@ export default function Index() {
       </View>
       {showAppOptions
         ? (
-                  <View style={styles.optionsContainer}>
-          <View style={styles.optionsRow}>
-            <IconButton icon="refresh" label="Reset" onPress={onReset} />
-            <CircleButton onPress={onAddSticker} />
-            <IconButton icon="save-alt" label="Save" onPress={onSaveImageAsync} />
+          <View style={styles.optionsContainer}>
+            <View style={styles.optionsRow}>
+              <IconButton icon="refresh" label="Reset" onPress={onReset} />
+              <CircleButton onPress={onAddSticker} />
+              <IconButton icon="save-alt" label="Save" onPress={onSaveImageAsync} />
+            </View>
           </View>
-        </View>
         )
         : (<View style={styles.footerContainer}>
           <Button label="Choose a photo" theme="primary" onPress={pickImageAsync} />
           <Button label="Use this photo" />
         </View>)}
       {/* Action buttons section */}
-
+      <EmojiPicker isVisible={isModalVisible} onClose={() => setIsModalVisible(false)}>
+        <EmojiList onSelect={setPickedEmoji} onCloseModal={()=> setIsModalVisible(false)} />
+      </EmojiPicker>
     </View>
   );
 }
