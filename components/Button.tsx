@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
 });
 
 
-export default function Button({ label, theme }: {label:string,theme?:string | null}) {
+export default function Button({ label, theme,onPress }: {label:string,theme?:string | null ,onPress?:()=>void}) {
   if (theme === 'primary') {
   return (
       <View
@@ -39,7 +39,7 @@ export default function Button({ label, theme }: {label:string,theme?:string | n
         ]}>
         <Pressable
           style={[styles.button, { backgroundColor: '#fff' }]}
-          onPress={() => alert('You pressed a button.')}>
+          onPress={onPress}>
           <FontAwesome name="picture-o" size={18} color="#25292e" style={styles.buttonIcon} />
           <Text style={[styles.buttonLabel, { color: '#25292e' }]}>{label}</Text>
         </Pressable>

@@ -1,42 +1,108 @@
-import { StyleSheet, Text, View } from "react-native";
-import { Link } from 'expo-router';
-import { Image } from 'expo-image';
-import ImageViewer from "@/components/ImageViewer";
 import Button from "@/components/Button";
+import CircleButton from "@/components/CircleButton";
+import IconButton from "@/components/IconButton";
+import ImageViewer from "@/components/ImageViewer";
+import * as ImagePicker from 'expo-image-picker';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 
 
+// Default image shown before the user selects a photo.
 const PlaceholderImage = "https://imgs.search.brave.com/v71ma_lY9nwaGADR3RGt0MlssRd_Y_Qi1bzh3SWy_hQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvOTky/MjU2Nzc0L3Bob3Rv/L3BhcmlzLWZyYW5j/ZS1jb3NwbGF5ZXJz/LXBhcnRpY2lwYXRl/LWluLXRoZS0yMDE4/LWphcGFuLWV4cG8t/ZXhoaWJpdGlvbi1v/bi1qdWx5LTUtMjAx/OC1pbi1wYXJpcy5q/cGc_cz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/Znd3TWNmZ2ZkVlUx/Y0NvU2hkb0NiVUxL/RkhMYjZmR3FkOXUw/RnpNOUhHUT0";
 
-// Style
+// Styles for layout and spacing.
 const styles = StyleSheet.create({
+  // Main screen wrapper.
   container: {
     flex: 1,
     backgroundColor: '#25292e',
     alignItems: 'center',
   },
+  // Holds the preview image area.
   imageContainer: {
     flex: 1,
     paddingTop: 28,
   },
+  // Holds action buttons at the bottom.
   footerContainer: {
-    flex: 1/2,
+    flex: 1 / 2,
     alignItems: 'center',
+  },
+    optionsContainer: {
+    position: 'absolute',
+    bottom: 80,
+  },
+  optionsRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
   },
 });
 
-// Function for the HomePage
+// Home screen component.
 export default function Index() {
+
+  const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
+  const [showAppOptions, setShowAppOptions] = useState<boolean>(false);
+
+
+  // Opens the image picker and handles the selected image result.
+  const pickImageAsync = async () => {
+    let result = await ImagePicker.launchImageLibraryAsync({
+      // Restrict picker to images only.
+      mediaTypes: ['images'],
+      // Allow user to crop/edit selected image.
+      allowsEditing: true,
+      // Keep the highest image quality.
+      quality: 1,
+    });
+
+    // If user selected an image, log result for now.
+    if (!result.canceled) {
+      setSelectedImage(result.assets[0].uri)
+      setShowAppOptions(true)
+    } else {
+      // Inform user when no image is selected.
+      alert('You did not select any image.');
+    }
+  };
+
+  const onReset = () => {
+    setShowAppOptions(false);
+  };
+
+  const onAddSticker = () => {
+    // we will implement this later
+  };
+
+  const onSaveImageAsync = async () => {
+    // we will implement this later
+  };
+
+  // Screen UI.
   return (
     <View
       style={styles.container}
     >
+      {/* Image preview section */}
       <View style={styles.imageContainer}>
-        <ImageViewer sourceImage={PlaceholderImage} />
+        <ImageViewer sourceImage={selectedImage || PlaceholderImage} />
       </View>
-      <View style={styles.footerContainer}>
-        <Button label="Choose a photo" theme="primary" />
-        <Button label="Use this photo" />
-      </View>
+      {showAppOptions
+        ? (
+                  <View style={styles.optionsContainer}>
+          <View style={styles.optionsRow}>
+            <IconButton icon="refresh" label="Reset" onPress={onReset} />
+            <CircleButton onPress={onAddSticker} />
+            <IconButton icon="save-alt" label="Save" onPress={onSaveImageAsync} />
+          </View>
+        </View>
+        )
+        : (<View style={styles.footerContainer}>
+          <Button label="Choose a photo" theme="primary" onPress={pickImageAsync} />
+          <Button label="Use this photo" />
+        </View>)}
+      {/* Action buttons section */}
+
     </View>
   );
 }
